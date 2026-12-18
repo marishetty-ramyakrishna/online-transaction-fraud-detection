@@ -183,6 +183,14 @@ streamlit run app.py
 
 Upload a CSV file containing the required transaction features to generate predictions.
 
+## Live Demo
+
+The application is deployed using Streamlit Community Cloud.
+
+**Live App:** [Click here to try the application](https://online-transaction-fraud-detection-cxuzxxcdmjvlmtf8ruwm79.streamlit.app/)
+
+Upload a transaction CSV file to get fraud predictions and download the prediction results.
+
 ## Note
 
 The trained ANN model and preprocessing pipeline are included in this repository. The original training dataset is excluded because of its large file size.
