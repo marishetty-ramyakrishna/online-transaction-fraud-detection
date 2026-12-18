@@ -1,0 +1,6 @@
+
+train_transaction.csv
+test_transactions.csv
+__pycache__/
+.ipynb_checkpoints/
+.venv/
