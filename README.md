@@ -50,4 +50,141 @@ The original dataset is not included in this repository because of its large fil
 
 The dataset is highly imbalanced, with significantly fewer fraudulent transactions than genuine transactions.
 
-SMOTE (Synthetic Minority Over-sampling Technique) was applied only to
+SMOTE (Synthetic Minority Over-sampling Technique) was applied only to the training data to handle class imbalance. Validation and testing datasets were kept unchanged to ensure fair model evaluation.
+
+### Artificial Neural Network (ANN)
+
+Developed an ANN model using TensorFlow and Keras.
+
+The model architecture includes:
+
+- Dense layers
+- ReLU activation function
+- Batch Normalization
+- Dropout
+- L1 and L2 regularization
+- Adam optimizer
+- Sigmoid output layer
+
+Early Stopping was used to monitor validation recall and prevent unnecessary training.
+
+### Hyperparameter Optimization
+
+Optuna was used to find suitable hyperparameters for the ANN model.
+
+The parameters tuned include:
+
+- Learning rate
+- Number of hidden layers
+- Number of neurons
+- Activation function
+- Optimizer
+- Batch size
+- Dropout rate
+- L1 and L2 regularization
+
+### Model Evaluation
+
+The model was evaluated using:
+
+- Accuracy
+- Precision
+- Recall
+- F1-score
+- Confusion Matrix
+- ROC-AUC
+- PR-AUC
+
+A classification threshold of 0.7 was selected based on validation-set threshold evaluation.
+
+## Model Performance
+
+The following results were obtained on the test dataset using a classification threshold of 0.7.
+
+| Metric | Score |
+|---|---:|
+| Accuracy | 95% |
+| Fraud Precision | 39% |
+| Fraud Recall | 56% |
+| Fraud F1-score | 46% |
+| ROC-AUC | 0.888 |
+
+The model identifies potentially fraudulent transactions. Fraud predictions should be treated as alerts for further investigation rather than confirmed fraud cases.
+
+## Streamlit Application
+
+A Streamlit application was developed to demonstrate the trained ANN model.
+
+**Application features:**
+
+- Upload transaction data through a CSV file.
+- Apply the saved preprocessing pipeline.
+- Predict genuine and potentially fraudulent transactions.
+- Display total transactions, fraud predictions, and genuine predictions.
+- View prediction results in a table.
+- Download prediction results as a CSV file.
+
+## Technologies Used
+
+- Python
+- Pandas
+- NumPy
+- Matplotlib
+- Seaborn
+- Scikit-learn
+- Imbalanced-learn (SMOTE)
+- TensorFlow
+- Keras
+- Optuna
+- Streamlit
+- Joblib
+- Jupyter Notebook
+
+## Project Structure
+
+```text
+online-transaction-fraud-detection/
+│
+├── app.py
+├── requirements.txt
+├── .gitignore
+├── model.keras
+├── preprocessor.pkl
+├── Intelligent Online Transaction Fraud Detection
+│   Using Artificial Neural Networks.ipynb
+└── README.md
+```
+
+## How to Run the Project
+
+**Clone the repository:**
+
+```bash
+git clone https://github.com/marishetty-ramyakrishna/online-transaction-fraud-detection.git
+```
+
+**Navigate to the project directory:**
+
+```bash
+cd online-transaction-fraud-detection
+```
+
+**Install the required packages:**
+
+```bash
+pip install -r requirements.txt
+```
+
+**Run the Streamlit application:**
+
+```bash
+streamlit run app.py
+```
+
+Upload a CSV file containing the required transaction features to generate predictions.
+
+## Note
+
+The trained ANN model and preprocessing pipeline are included in this repository. The original training dataset is excluded because of its large file size.
+
+This project was developed to explore fraud detection using Artificial Neural Networks and demonstrate the complete machine learning workflow, from data preprocessing to deployment.
